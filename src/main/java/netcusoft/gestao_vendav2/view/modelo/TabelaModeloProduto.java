@@ -1,0 +1,64 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package netcusoft.gestao_vendav2.view.modelo;
+
+import java.util.List;
+import javax.swing.table.AbstractTableModel;
+import netcusoft.gestao_vendav2.dao.ProdutoDto;
+import netcusoft.gestao_vendav2.model.entidade.Produto;
+import netcusoft.gestao_vendav2.model.entidade.Usuario;
+
+/**
+ *
+ * @author leonel
+ */
+public class TabelaModeloProduto extends AbstractTableModel {
+
+    private final String[] colunas = {"ID", "Nome", "Descrição", "Preço", "Categoria"};
+    private List<ProdutoDto> produtos;
+
+    public TabelaModeloProduto(List<ProdutoDto> produtos) {
+        this.produtos = produtos;
+    }
+
+    @Override
+    public int getRowCount() {
+        return produtos.size();
+    }
+
+    @Override
+    public int getColumnCount() {
+        return colunas.length;
+    }
+
+    @Override
+    public Object getValueAt(int rowIndex, int columnIndex) {
+       ProdutoDto produto = produtos.get(rowIndex);
+        System.out.println(produto);
+        switch (columnIndex) {
+            case 0 -> {return produto.getId();}
+            case 1 -> { return produto.getNome();}
+                        case 2 -> { return produto.getDescricao();}
+                        case 3 -> {return produto.getPreco();}
+                       case 4 -> {  return produto.getCategoria();}
+                    }
+        return null;
+    }
+
+    @Override
+    public String getColumnName(int column) {
+        return colunas[column];
+    }
+
+    @Override
+    public boolean isCellEditable(int rowIndex, int columnIndex) {
+        return false;
+    }
+
+    public List<ProdutoDto> getProdutos() {
+        return produtos;
+    }
+
+}
